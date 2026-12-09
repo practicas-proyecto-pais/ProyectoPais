@@ -428,7 +428,7 @@ footer p{margin:0}
       if(d.empty){pct="–";meta="Agrega palabras clave para medir este tema."}
       else if(!d.mentions){pct="0 %";meta="No aparece en el texto."}
       else{
-        pct=num(d.presence,0)+" %";
+        pct=(d.presence<0.1?"<0,1":num(d.presence,d.presence<10?1:0))+" %";
         meta=d.hits+" de "+sents.length+" oraciones lo mencionan. "+d.mentions+" menciones, "+num(d.mentions/words*1000)+" por 1.000 palabras, "+num(d.mentions/total*100,0)+" % de todas las menciones.";
       }
       return '<li class="card" style="--c:'+c+'"><div class="top"><span class="nm">'+name+'</span><span class="pct">'+pct+'</span></div>'
