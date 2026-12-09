@@ -137,6 +137,32 @@ footer p{margin:0}
 .tsub{display:grid;gap:14px;margin:18px 0}
 .th{display:flex;justify-content:space-between;gap:10px;font-size:14px;margin-bottom:5px}.th b{font-variant-numeric:tabular-nums}.th small{color:var(--muted);font-size:12px}
 @media(max-width:560px){.tr a{grid-template-columns:24px 1fr 44px}.tr .n{grid-row:1;grid-column:1}.tr .nm{grid-row:1;grid-column:2}.tr b{grid-row:1;grid-column:3}.tr .tb{grid-row:2;grid-column:2/4}}
+
+/* ===== Análisis de textos ===== */
+.at{max-width:880px;padding:8px 0 58px}
+.at h3{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:30px 0 12px;font-weight:800}
+.at label.lbl{display:block;font-weight:700;font-size:13px;margin-bottom:6px}
+.at textarea,.at input[type=text]{width:100%;font:inherit;font-size:14px;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.at textarea{min-height:170px;resize:vertical}
+.at .tools{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 20px}
+.at .btn.ghost{color:var(--ink);background:var(--surface);border-color:var(--line)}
+.at details{padding:0 18px 18px}
+.at summary{cursor:pointer;padding:16px 0;font-weight:700;font-size:14px}
+.at .hint{color:var(--muted);font-size:13px;margin:0 0 12px}
+.at .trow{display:grid;grid-template-columns:1fr 2fr auto;gap:8px;align-items:center;margin-bottom:10px;padding-left:10px;border-left:5px solid var(--c)}
+@media(max-width:620px){.at .trow{grid-template-columns:1fr auto}.at .trow .kw{grid-column:1/-1;order:3}}
+.at .stats{color:var(--muted);font-size:13px;margin:0 0 12px}
+.at .res{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.at .res li{padding:16px 18px;border-left:6px solid var(--c)}
+.at .top{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:8px}
+.at .nm{font-weight:700;font-size:15px}
+.at .pct{font-size:30px;font-weight:750;letter-spacing:-.05em;font-variant-numeric:tabular-nums}
+.at .tb i{background:var(--c)}
+.at .meta{color:var(--muted);font-size:12px;margin-top:8px}
+.at .lg{display:flex;flex-wrap:wrap;gap:6px 14px;margin:0 0 10px;font-size:12px;color:var(--muted)}
+.at .lg span::before{content:"";display:inline-block;width:10px;height:10px;background:var(--c);border-radius:3px;margin-right:6px}
+.at .txt{padding:18px 20px;white-space:pre-wrap;max-height:380px;overflow:auto;line-height:1.75;font-size:14px}
+.at mark{background:color-mix(in srgb,var(--c) 28%,transparent);border-bottom:2px solid var(--c);color:inherit;padding:0 1px}
 </style>
 </head>
 <body>
@@ -147,6 +173,7 @@ footer p{margin:0}
     <nav aria-label="Secciones">
       <a href="#inicio">Inicio</a>
       <a href="#analisis">Análisis</a>
+      <a href="#textos">Textos</a>
       <a href="#metodologia">Metodología</a>
     </nav>
   </div>
@@ -173,6 +200,9 @@ footer p{margin:0}
       <p class="lead">Elige un área para explorar sus datos y fuentes.</p>
     </section>
     <section class="tiles" id="tiles2" aria-label="Áreas de análisis"></section>
+    <section class="tiles" aria-label="Herramientas">
+      <a class="card tile" href="#textos"><small>Herramienta</small><h3>Análisis de textos</h3><p>Mide cuánto se habla de cada tema en un texto o en un PDF.</p><span>Abrir →</span></a>
+    </section>
   </div>
 
   <div class="page" id="p-cultura">
@@ -227,6 +257,39 @@ footer p{margin:0}
       </section>
     </div>
 
+  </div>
+
+  <div class="page" id="p-textos">
+    <a class="back" href="#analisis">← Análisis</a>
+    <section class="hero s">
+      <h1>Análisis de textos</h1>
+      <p class="lead">Pega un texto o carga un PDF y mide cuánto se habla de cada tema de Proyecto País.</p>
+    </section>
+    <section class="at" id="analisis-texto">
+  <label class="lbl" for="at-in">Texto a analizar</label>
+  <textarea id="at-in" placeholder="Pega aquí el texto"></textarea>
+  <div class="tools">
+    <button type="button" class="btn" id="at-load">Cargar .txt o .pdf</button>
+    <input type="file" id="at-file" accept=".txt,.pdf,text/plain,application/pdf" hidden>
+    <button type="button" class="btn ghost" id="at-ex">Probar con un ejemplo</button>
+    <button type="button" class="btn ghost" id="at-clear">Limpiar</button>
+  </div>
+
+  <details class="card">
+    <summary>Temas y palabras clave</summary>
+    <p class="hint">Separa las palabras con coma. Una raíz cuenta todas sus variantes: "exporta" suma exportar, exportaciones y exportadores.</p>
+    <div id="at-topics"></div>
+    <button type="button" class="btn ghost" id="at-add">Agregar tema</button>
+  </details>
+
+  <h3>Presencia por tema</h3>
+  <p class="stats" id="at-stats"></p>
+  <ul class="res" id="at-res"></ul>
+
+  <h3>Texto marcado</h3>
+  <div class="lg" id="at-lg"></div>
+  <div class="txt card" id="at-txt"></div>
+</section>
   </div>
 
   <div class="page" id="p-pronto">
@@ -304,6 +367,133 @@ footer p{margin:0}
     <div><h4>Estado</h4><p>Maqueta en desarrollo. Las demás secciones se incorporarán más adelante.</p></div>
   </div>
 </footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script>
+(function(){
+  var $=function(s){return document.querySelector(s)};
+  if(window.pdfjsLib)pdfjsLib.GlobalWorkerOptions.workerSrc="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+  async function pdfToText(file){
+    var pdf=await pdfjsLib.getDocument({data:await file.arrayBuffer()}).promise,out="";
+    for(var p=1;p<=pdf.numPages;p++){
+      var c=await(await pdf.getPage(p)).getTextContent();
+      out+=c.items.map(function(i){return i.str+(i.hasEOL?"\n":" ")}).join("")+"\n";
+    }
+    return out.replace(/-\n/g,"");
+  }
+  var COLORS=["#B3173F","#1B6E8C","#2F7D4F","#C27A10","#6B4FA0","#0E8A83","#8A5A44","#C2437A"];
+  var topics=[
+    ["Buen vivir","buen vivir, bienestar, calidad de vida, salud, felicidad, vida digna"],
+    ["Exportaciones","exporta, comercio, mercado, cobre, litio, salmón, fruta, arancel, importa"],
+    ["Territorios","territorio, región, comuna, rural, urban, paisaje, ordenamiento"],
+    ["Comunidades fraternas y resilientes","comunidad, fraterna, resiliencia, resiliente, solidaridad, vecino, cohesión, confianza"],
+    ["Herencia cultural virtuosa","cultura, patrimonio, herencia, tradición, identidad, pueblos originarios, arte, lengua"],
+    ["Tecnología","tecnolog, digital, innovación, inteligencia artificial, datos, software, automatización, internet"],
+    ["Democracia","democra, voto, elección, participación, constitución, derechos, institución, ciudadan"]
+  ].map(function(a){return {name:a[0],kw:a[1]}});
+  var SAMPLE="Chile exporta cobre, litio y salmón a mercados de todo el mundo, pero depende de pocos productos. Las regiones y comunas más rurales casi no participan de ese comercio. En muchos territorios, las comunidades se organizan con solidaridad para enfrentar sequías e incendios. La tecnología y los datos abiertos podrían ayudar a coordinar esa respuesta. Además, la participación ciudadana y la democracia local dependen de que la gente tenga confianza en sus instituciones. Preservar el patrimonio y la identidad de los pueblos originarios también es parte del bienestar.";
+
+  // Pasa a minúsculas y quita tildes, manteniendo el largo del texto (1 a 1)
+  function fold(s){return s.split("").map(function(c){var d=c.normalize("NFD")[0]||c,l=d.toLowerCase();return l.length===1?l:d}).join("")}
+  function esc(s){return s.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")}
+  function eh(s){return s.replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+  function num(n,d){return n.toLocaleString("es-CL",{maximumFractionDigits:d==null?1:d})}
+  function buildRe(kw){
+    var p=kw.split(",").map(function(k){return fold(k.normalize("NFC").trim())}).filter(Boolean)
+      .map(function(k){return esc(k).replace(/\s+/g,"\\s+")});
+    return p.length?new RegExp("(?<![a-z0-9])(?:"+p.join("|")+")[a-z0-9]*","g"):null;
+  }
+
+  function run(){
+    var text=$("#at-in").value.normalize("NFC"), f=fold(text);
+    var words=(f.match(/[a-z0-9]+/g)||[]).length;
+    var st=$("#at-stats"),res=$("#at-res"),txt=$("#at-txt"),lg=$("#at-lg");
+    if(!words){st.textContent="Pega un texto o carga un archivo .txt para ver los resultados.";res.innerHTML="";txt.textContent="";lg.innerHTML="";return}
+
+    var sents=Array.from(text.matchAll(/[^.!?\n]+[.!?]*/g)).filter(function(m){return /[a-z0-9]/.test(f.slice(m.index,m.index+m[0].length))});
+    var total=0;
+    var data=topics.map(function(t,i){
+      var re=buildRe(t.kw);
+      if(!re)return {i:i,empty:true,presence:-1,mentions:0};
+      var mentions=(f.match(re)||[]).length;
+      var hits=sents.filter(function(m){return f.slice(m.index,m.index+m[0].length).search(re)>=0}).length;
+      total+=mentions;
+      return {i:i,mentions:mentions,hits:hits,presence:sents.length?hits/sents.length*100:0};
+    });
+    data.sort(function(a,b){return b.presence-a.presence||b.mentions-a.mentions});
+
+    st.textContent=num(words,0)+" palabras, "+sents.length+" oraciones y "+total+" menciones de temas.";
+    res.innerHTML=data.map(function(d){
+      var c=COLORS[d.i%COLORS.length],name=eh(topics[d.i].name),pct,meta;
+      if(d.empty){pct="–";meta="Agrega palabras clave para medir este tema."}
+      else if(!d.mentions){pct="0 %";meta="No aparece en el texto."}
+      else{
+        pct=num(d.presence,0)+" %";
+        meta=d.hits+" de "+sents.length+" oraciones lo mencionan. "+d.mentions+" menciones, "+num(d.mentions/words*1000)+" por 1.000 palabras, "+num(d.mentions/total*100,0)+" % de todas las menciones.";
+      }
+      return '<li class="card" style="--c:'+c+'"><div class="top"><span class="nm">'+name+'</span><span class="pct">'+pct+'</span></div>'
+        +'<div class="tb"><i style="width:'+Math.max(d.presence,0)+'%"></i></div><div class="meta">'+meta+'</div></li>';
+    }).join("");
+
+    // Texto marcado
+    var rg=[];
+    topics.forEach(function(t,i){var re=buildRe(t.kw);if(!re)return;
+      for(var m of f.matchAll(re))rg.push([m.index,m.index+m[0].length,i])});
+    rg.sort(function(a,b){return a[0]-b[0]||b[1]-a[1]});
+    var out="",p=0,seen={};
+    rg.forEach(function(r){
+      if(r[0]<p)return;
+      out+=eh(text.slice(p,r[0]))+'<mark style="--c:'+COLORS[r[2]%COLORS.length]+'" title="'+eh(topics[r[2]].name)+'">'+eh(text.slice(r[0],r[1]))+"</mark>";
+      p=r[1];seen[r[2]]=1;
+    });
+    txt.innerHTML=out+eh(text.slice(p));
+    lg.innerHTML=Object.keys(seen).map(function(i){return '<span style="--c:'+COLORS[i%COLORS.length]+'">'+eh(topics[i].name)+"</span>"}).join("");
+  }
+
+  function renderTopics(){
+    $("#at-topics").innerHTML=topics.map(function(t,i){
+      return '<div class="trow" style="--c:'+COLORS[i%COLORS.length]+'">'
+        +'<input type="text" data-i="'+i+'" data-k="name" value="'+eh(t.name)+'" aria-label="Nombre del tema">'
+        +'<input type="text" class="kw" data-i="'+i+'" data-k="kw" value="'+eh(t.kw)+'" aria-label="Palabras clave">'
+        +'<button type="button" class="btn ghost" data-rm="'+i+'">Quitar</button></div>';
+    }).join("");
+  }
+
+  var timer;
+  $("#at-in").addEventListener("input",function(){clearTimeout(timer);timer=setTimeout(run,150)});
+  $("#at-topics").addEventListener("input",function(e){
+    var i=e.target.dataset.i;if(i==null)return;
+    topics[i][e.target.dataset.k]=e.target.value;run();
+  });
+  $("#at-topics").addEventListener("click",function(e){
+    var r=e.target.dataset.rm;if(r==null)return;
+    topics.splice(+r,1);renderTopics();run();
+  });
+  $("#at-add").addEventListener("click",function(){
+    topics.push({name:"Nuevo tema",kw:""});renderTopics();run();
+    var n=document.querySelectorAll('#at-topics [data-k="name"]');n[n.length-1].focus();
+  });
+  $("#at-load").addEventListener("click",function(){$("#at-file").click()});
+  $("#at-file").addEventListener("change",function(e){
+    var file=e.target.files[0];if(!file)return;
+    e.target.value="";
+    if(/\.pdf$/i.test(file.name)){
+      if(!window.pdfjsLib){$("#at-stats").textContent="No se pudo cargar el lector de PDF. Revisa tu conexión.";return}
+      $("#at-stats").textContent="Leyendo PDF…";
+      pdfToText(file).then(function(t){
+        $("#at-in").value=t;run();
+        if(!t.trim())$("#at-stats").textContent="Este PDF no tiene texto seleccionable (probablemente es un escaneo).";
+      }).catch(function(){$("#at-stats").textContent="No se pudo leer el PDF."});
+    }else{
+      var fr=new FileReader();fr.onload=function(){$("#at-in").value=fr.result;run()};fr.readAsText(file);
+    }
+  });
+  $("#at-ex").addEventListener("click",function(){$("#at-in").value=SAMPLE;run()});
+  $("#at-clear").addEventListener("click",function(){$("#at-in").value="";run()});
+
+  renderTopics();run();
+})();
+</script>
 
 <script>
 /* ===== DATOS DE EJEMPLO (reemplazar por datos reales) =====
@@ -466,7 +656,7 @@ const SECS=[
  {id:"democracia",name:"Democracia"}
 ];
 $("tiles").innerHTML=$("tiles2").innerHTML=SECS.map(x=>`<a class="card tile${x.desc?"":" nd"}" href="#${x.id}"><small>${x.ready?"Disponible":"En construcción"}</small><h3>${esc(x.name)}</h3>${x.desc?`<p>${esc(x.desc)}</p>`:""}<span>${x.ready?"Explorar →":"Ver →"}</span></a>`).join("");
-const PAGES=["inicio","analisis","metodologia",...SECS.map(x=>x.id)];
+const PAGES=["inicio","analisis","metodologia","textos",...SECS.map(x=>x.id)];
 function route(){
   const [h,sub]=location.hash.slice(1).split("/"),p=PAGES.includes(h)?h:"inicio";
   const i=p==="cultura"?DIMS.findIndex(x=>x.id===sub):-1;
@@ -474,13 +664,13 @@ function route(){
   $("v-list").hidden=i>=0;$("v-dim").hidden=i<0;
   const U=p==="territorios"?TERR.find(x=>x.id===sub):null;
   if(p==="territorios"){$("v-tl").hidden=!!U;$("v-td").hidden=!U;if(U)renderTd(U)}
-  const pg=["inicio","analisis","cultura","metodologia","territorios"].includes(p)?p:"pronto",sc=SECS.find(x=>x.id===p);
+  const pg=["inicio","analisis","cultura","metodologia","territorios","textos"].includes(p)?p:"pronto",sc=SECS.find(x=>x.id===p);
   if(pg==="pronto"){$("pt").textContent=sc.name;$("pl").textContent=sc.desc||""}
-  ["inicio","analisis","cultura","metodologia","territorios","pronto"].forEach(n=>$("p-"+n).classList.toggle("on",n===pg));
+  ["inicio","analisis","cultura","metodologia","territorios","textos","pronto"].forEach(n=>$("p-"+n).classList.toggle("on",n===pg));
   document.querySelectorAll("nav a").forEach(a=>{
-    if(a.getAttribute("href")==="#"+(p==="inicio"||p==="metodologia"?p:"analisis"))a.setAttribute("aria-current","page");else a.removeAttribute("aria-current");
+    if(a.getAttribute("href")==="#"+(["inicio","metodologia","textos"].includes(p)?p:"analisis"))a.setAttribute("aria-current","page");else a.removeAttribute("aria-current");
   });
-  document.title=(i>=0?DIMS[i].name+" · ":U?U.name+" · ":"")+(p==="inicio"?"":({analisis:"Análisis",cultura:"Cultura",metodologia:"Metodología"}[p]||sc.name)+" · ")+"Proyecto País";
+  document.title=(i>=0?DIMS[i].name+" · ":U?U.name+" · ":"")+(p==="inicio"?"":({analisis:"Análisis",cultura:"Cultura",metodologia:"Metodología",textos:"Análisis de textos"}[p]||sc.name)+" · ")+"Proyecto País";
   window.scrollTo(0,0);
   if(i>=0)$("ct").focus({preventScroll:true});
   if(U)$("tn").focus({preventScroll:true});
